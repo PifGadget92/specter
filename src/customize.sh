@@ -58,6 +58,16 @@ fi
 
 ui_print ""
 
+if [ -z "$_zygisk_name" ]; then
+  ui_print "- Installing Zygisk Next.."
+  if install_module_from_github "Dr-TSNG/ZygiskNext" "Zygisk Next"; then
+    ui_print "- Zygisk Next installed"
+  else
+    ui_print "- Zygisk Next not available"
+  fi
+else
+  ui_print "- Zygisk present, skipping Zygisk Next"
+fi
 unset _zygisk_name
 
 ksm_enforce_singleton | while IFS= read -r _ksm_id; do
